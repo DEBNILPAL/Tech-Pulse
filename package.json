@@ -1,0 +1,26 @@
+{
+  "name": "titan-ai-news-pulse",
+  "version": "1.0.0",
+  "description": "Real-time AI, Technology, Chips, Research & World Economy newsroom powered by web scraping, Socket.IO/SSE, Web Push notifications, PWA, and optional Gemini AI summaries.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "scrape": "node -e \"require('dotenv').config(); const s = require('./lib/scraper'); s.scrapeAllNews({ force: true }).then(r => console.log('Scraped', r.articles.length, 'articles across', r.sourcesChecked, 'sources'));\"",
+    "generate-vapid": "node -e \"const wp = require('web-push'); console.log(JSON.stringify(wp.generateVAPIDKeys(), null, 2));\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3",
+    "rss-parser": "^3.13.0",
+    "socket.io": "^4.8.1",
+    "web-push": "^3.6.7"
+  }
+}
