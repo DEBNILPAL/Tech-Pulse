@@ -666,17 +666,51 @@ body {
 .summary-box {
   background: #f6f6f6;
   border-left: 3px solid #111;
-  padding: 14px 16px;
+  padding: 15px 18px;
   margin: 12px 0;
+  border-radius: 2px;
 }
 
 .summary-box h5 {
   margin-top: 0;
+  margin-bottom: 10px;
   font-family: "Roboto Condensed", sans-serif;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   font-size: 11px;
   color: #111;
+}
+
+.summary-paragraphs p {
+  margin: 0 0 11px;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.summary-paragraphs p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-points-box {
+  background: #fafafa;
+  border-left-color: #374151;
+}
+
+.summary-list {
+  margin: 0;
+  padding-left: 19px;
+  color: #1f2937;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.summary-list li {
+  margin-bottom: 7px;
+}
+
+.summary-list li:last-child {
+  margin-bottom: 0;
 }
 
 .pref-grid {

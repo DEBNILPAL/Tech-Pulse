@@ -338,12 +338,14 @@
     document.getElementById('summary-modal-title').textContent = article.title;
     document.getElementById('summary-modal-meta').textContent =
       `Published ${timeAgo(article.publishedAt)}${article.companies?.length ? ' · ' + article.companies.join(', ') : ''}`;
-    document.getElementById('summary-modal-text').textContent = article.summary || 'Loading summary...';
-    document.getElementById('summary-modal-link').href = article.url;
+    document.getElementById('summary-modal-paragraphs').innerHTML =
+      `<p>${escapeHtml(article.summary || 'Loading summary...')}</p>`;
+    document.getElementById('summary-modal-link').href = safeUrl(article.url);
     document.getElementById('summary-why-box').style.display = 'none';
     document.getElementById('summary-points-wrap').style.display = 'none';
+    document.getElementById('summary-next-wrap').style.display = 'none';
     document.getElementById('summary-provider-note').textContent = state.geminiConfigured
-      ? 'Click "Simplify with AI" for a Gemini plain-English breakdown.'
+      ? 'Click "Simplify with AI" for a detailed Gemini breakdown with paragraphs & bullet points.'
       : 'Showing clean built-in summary. Add GEMINI_API_KEY in .env for AI breakdowns.';
     $('#summaryModal').modal('show');
   }
@@ -353,7 +355,7 @@
     if (!art) return;
     const btn = els.btnRegenerate;
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Summarizing...';
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Explaining...';
     try {
       const res = await fetch('/api/summarize', {
         method: 'POST',
@@ -367,17 +369,41 @@
         }),
       });
       const data = await res.json();
-      if (data.summary) document.getElementById('summary-modal-text').textContent = data.summary;
-      if (data.whyItMatters) {
-        document.getElementById('summary-modal-why').textContent = data.whyItMatters;
-        document.getElementById('summary-why-box').style.display = 'block';
+
+      const paras = Array.isArray(data.paragraphs) && data.paragraphs.length > 0
+        ? data.paragraphs
+        : (data.summary ? [data.summary] : []);
+      if (paras.length > 0) {
+        document.getElementById('summary-modal-paragraphs').innerHTML = paras
+          .map((p) => `<p>${escapeHtml(p)}</p>`)
+          .join('');
       }
+
       if (Array.isArray(data.keyPoints) && data.keyPoints.length > 0) {
         document.getElementById('summary-modal-points').innerHTML = data.keyPoints
           .map((p) => `<li>${escapeHtml(p)}</li>`)
           .join('');
         document.getElementById('summary-points-wrap').style.display = 'block';
+      } else {
+        document.getElementById('summary-points-wrap').style.display = 'none';
       }
+
+      if (data.whyItMatters) {
+        document.getElementById('summary-modal-why').textContent = data.whyItMatters;
+        document.getElementById('summary-why-box').style.display = 'block';
+      } else {
+        document.getElementById('summary-why-box').style.display = 'none';
+      }
+
+      if (Array.isArray(data.whatNext) && data.whatNext.length > 0) {
+        document.getElementById('summary-modal-next').innerHTML = data.whatNext
+          .map((p) => `<li>${escapeHtml(p)}</li>`)
+          .join('');
+        document.getElementById('summary-next-wrap').style.display = 'block';
+      } else {
+        document.getElementById('summary-next-wrap').style.display = 'none';
+      }
+
       document.getElementById('summary-provider-note').textContent = `Summary engine: ${data.provider || 'built-in'}`;
     } catch (err) {
       document.getElementById('summary-provider-note').textContent = `Summary request failed: ${err.message}`;

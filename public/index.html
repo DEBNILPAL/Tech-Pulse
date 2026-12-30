@@ -300,18 +300,23 @@
             <p class="text-muted" id="summary-modal-meta" style="font-size:11px; text-transform:uppercase; letter-spacing:1px;"></p>
 
             <div class="summary-box">
-              <h5><i class="fa fa-lightbulb-o"></i> Easy Plain-English Summary</h5>
-              <p id="summary-modal-text" style="margin-bottom:0; color:#222; font-size:14px; line-height:1.7;">Loading summary...</p>
+              <h5><i class="fa fa-lightbulb-o"></i> Easy Plain-English Breakdown</h5>
+              <div id="summary-modal-paragraphs" class="summary-paragraphs"></div>
             </div>
 
-            <div class="summary-box" id="summary-why-box" style="display:none; border-left-color:#555;">
+            <div class="summary-box summary-points-box" id="summary-points-wrap" style="display:none;">
+              <h5><i class="fa fa-list-ul"></i> Key Highlights</h5>
+              <ul id="summary-modal-points" class="summary-list"></ul>
+            </div>
+
+            <div class="summary-box" id="summary-why-box" style="display:none; border-left-color:#2563eb; background:#f0f6ff;">
               <h5><i class="fa fa-compass"></i> Why It Matters</h5>
-              <p id="summary-modal-why" style="margin-bottom:0; color:#333;"></p>
+              <p id="summary-modal-why" style="margin-bottom:0; color:#1e293b; font-size:13.5px; line-height:1.72;"></p>
             </div>
 
-            <div id="summary-points-wrap" style="display:none; margin-top:12px;">
-              <h5 class="font-alt" style="font-size:11px; letter-spacing:1.5px; color:#111;">Key Takeaways</h5>
-              <ul id="summary-modal-points" style="padding-left:18px; color:#444; line-height:1.7;"></ul>
+            <div class="summary-box" id="summary-next-wrap" style="display:none; border-left-color:#16a34a; background:#f0fdf4;">
+              <h5><i class="fa fa-arrow-circle-o-right"></i> What to Watch Next</h5>
+              <ul id="summary-modal-next" class="summary-list"></ul>
             </div>
 
             <p id="summary-provider-note" style="font-size:11px; color:#888; margin-top:14px; margin-bottom:0;"></p>
