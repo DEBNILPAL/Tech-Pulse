@@ -24,6 +24,33 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  float: none;
+  padding: 15px 0;
+  height: auto;
+  line-height: 20px;
+}
+
+.tp-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  float: none;
+}
+
+.tp-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tp-nav-actions .navbar-toggle {
+  margin: 0 0 0 2px;
+  padding: 7px 8px;
+  float: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
 }
 
 .brand-mark {
@@ -48,17 +75,85 @@ body {
 }
 
 .nav-action-btn {
-  margin-top: 9px;
-  margin-left: 8px;
-  padding: 5px 12px !important;
-  font-size: 10px !important;
-  letter-spacing: 1.5px;
-  color: #fff !important;
+  margin: 0;
+  padding: 6px 11px;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.42);
   border-radius: 2px;
-  display: inline-block;
-  line-height: 1.4 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.2;
   background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+/* Desktop layout: brand | category links | action buttons on one row */
+@media (min-width: 992px) {
+  .tp-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tp-nav-header {
+    display: contents;
+  }
+  .navbar-custom .navbar-brand {
+    order: 1;
+    margin-right: 18px;
+    white-space: nowrap;
+  }
+  .navbar-custom .navbar-collapse {
+    order: 2;
+    flex: 1 1 auto;
+    display: flex !important;
+    justify-content: flex-end;
+    padding: 0;
+  }
+  .tp-nav-actions {
+    order: 3;
+    margin-left: 14px;
+  }
+  .tp-nav-actions .navbar-toggle {
+    display: none;
+  }
+}
+
+/* Tablet & Mobile: keep collapse cleanly at <= 991px */
+@media (max-width: 991px) {
+  .tp-nav-inner {
+    display: block;
+  }
+  .tp-nav-actions .navbar-toggle {
+    display: inline-block;
+  }
+  .navbar-custom .navbar-collapse.collapse {
+    display: none !important;
+  }
+  .navbar-custom .navbar-collapse.collapse.in {
+    display: block !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 0 12px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  .navbar-custom .navbar-nav {
+    float: none !important;
+    margin: 0;
+  }
+  .navbar-custom .navbar-nav > li {
+    float: none;
+  }
+  .navbar-custom .navbar-nav > li > a {
+    padding: 10px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
 }
 
 .nav-action-btn:hover,
@@ -748,6 +843,18 @@ body {
 }
 
 @media (max-width: 767px) {
+  .navbar-custom .navbar-brand {
+    font-size: 16px;
+    letter-spacing: 2.2px;
+  }
+  .tp-nav-actions {
+    gap: 6px;
+  }
+  .nav-action-btn {
+    padding: 5px 9px;
+    font-size: 9.5px;
+    letter-spacing: 1px;
+  }
   .tp-hero {
     padding: 96px 0 46px;
   }
@@ -758,7 +865,18 @@ body {
   .tp-hero-subtitle {
     font-size: 14px;
   }
+}
+
+@media (max-width: 400px) {
+  .navbar-custom .navbar-brand {
+    font-size: 14px;
+    letter-spacing: 1.6px;
+  }
+  .nav-action-btn .action-label {
+    display: none;
+  }
   .nav-action-btn {
-    margin: 6px 15px;
+    padding: 6px 9px;
+    font-size: 12px;
   }
 }

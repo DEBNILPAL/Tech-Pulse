@@ -482,7 +482,7 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredInstallPrompt = e;
-      els.btnInstall.style.display = 'inline-block';
+      els.btnInstall.style.display = 'inline-flex';
     });
 
     els.btnInstall.addEventListener('click', async () => {
