@@ -141,7 +141,7 @@ titan-master/
    - Serves the static frontend from `public/`
    - Deploys all serverless endpoints under `api/`
    - Applies all security & cache headers from `vercel.json`
-   - Runs `/api/cron/scrape` every 30 minutes (`*/30 * * * *`)
+   - Runs `/api/cron/scrape` daily at `08:00 UTC` (Vercel Hobby plan limit). For **every 30 minutes** on the free Hobby plan, ping `https://your-app.vercel.app/api/cron/scrape` using [cron-job.org](https://cron-job.org) or a GitHub Actions workflow with header `Authorization: Bearer <CRON_SECRET>`.
 5. Update the domain in `public/sitemap.xml` to your live Vercel URL.
 
 ---

@@ -1,0 +1,45 @@
+name: Tech Pulse 30-Min News Scrape & Push Alerts
+
+on:
+  schedule:
+    # Runs every 30 minutes (free alternative to Vercel Pro cron)
+    - cron: '*/30 * * * *'
+  # Allows manual trigger from the GitHub Actions tab
+  workflow_dispatch:
+
+jobs:
+  trigger-scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Trigger Tech Pulse scrape & push notification endpoint
+        env:
+          SITE_URL: ${{ secrets.PUBLIC_SITE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "Error: PUBLIC_SITE_URL secret is not set in GitHub repository secrets."
+            exit 1
+          fi
+
+          TARGET_URL="${SITE_URL%/}/api/cron/scrape"
+          echo "Calling $TARGET_URL ..."
+
+          if [ -n "$CRON_SECRET" ]; then
+            HTTP_STATUS=$(curl -sS -o /tmp/response.json -w "%{http_code}" \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              "$TARGET_URL")
+          else
+            HTTP_STATUS=$(curl -sS -o /tmp/response.json -w "%{http_code}" \
+              "$TARGET_URL")
+          fi
+
+          echo "HTTP Status: $HTTP_STATUS"
+          cat /tmp/response.json || true
+          echo ""
+
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "Scrape endpoint returned error status $HTTP_STATUS"
+            exit 1
+          fi
