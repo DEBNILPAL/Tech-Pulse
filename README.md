@@ -168,5 +168,5 @@ titan-master/
 
 ## License & Author
 
-Built and maintained by **Debnil Pal**.  
+Licensed under the [MIT License](LICENSE) — Copyright &copy; 2026 **Debnil Pal**.  
 Layout foundation adapted from the Titan minimalist editorial grid (with all demo content removed).
