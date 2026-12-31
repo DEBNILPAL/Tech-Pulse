@@ -27,6 +27,9 @@
     cyber: 'Cyber Attacks & Security',
     quantum: 'Quantum Technology',
     layoffs: 'Tech Layoffs & Workforce',
+    startups: 'Global & India Startups',
+    india: 'India News — Business, Tech Policy & Bills',
+    world: 'World News & Geopolitics',
     technology: 'Technology News',
     economy: 'World Economy & Markets',
   };
@@ -92,7 +95,10 @@
       cyber: 'fa-shield',
       quantum: 'fa-snowflake-o',
       layoffs: 'fa-users',
-      technology: 'fa-globe',
+      startups: 'fa-rocket',
+      india: 'fa-flag',
+      world: 'fa-globe',
+      technology: 'fa-cogs',
       economy: 'fa-line-chart',
     }[cat] || 'fa-newspaper-o';
   }
@@ -280,10 +286,14 @@
     bindSummaryButtons(els.grid);
   }
 
-  async function loadNews(force = false) {
+  async function loadNews(force = false, shuffle = false) {
     if (state.articles.length === 0) renderSkeletons();
     try {
-      const res = await fetch(force ? '/api/news?refresh=1' : '/api/news');
+      const params = new URLSearchParams();
+      if (force) params.set('refresh', '1');
+      if (shuffle) params.set('shuffle', '1');
+      const qs = params.toString();
+      const res = await fetch(qs ? `/api/news?${qs}` : '/api/news');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
@@ -509,6 +519,11 @@
       statusText.textContent = 'This browser does not support desktop/mobile push notifications.';
       return;
     }
+    const banner = document.getElementById('notify-banner');
+    if (banner) {
+      const dismissed = sessionStorage.getItem('tp-notify-dismissed') === '1';
+      banner.style.display = (Notification.permission === 'default' && !dismissed) ? 'block' : 'none';
+    }
     if (Notification.permission === 'granted') {
       els.btnAlerts.classList.add('is-active');
       els.btnAlerts.innerHTML = '<i class="fa fa-bell"></i> Alerts On';
@@ -616,6 +631,25 @@
 
     els.btnEnablePush.addEventListener('click', enablePushNotifications);
     els.btnTestAlert.addEventListener('click', sendTestAlert);
+
+    const btnRotate = document.getElementById('btn-rotate-top15');
+    if (btnRotate) {
+      btnRotate.addEventListener('click', () => loadNews(false, true));
+    }
+
+    const btnBannerAllow = document.getElementById('btn-banner-allow');
+    if (btnBannerAllow) {
+      btnBannerAllow.addEventListener('click', enablePushNotifications);
+    }
+
+    const btnBannerDismiss = document.getElementById('btn-banner-dismiss');
+    if (btnBannerDismiss) {
+      btnBannerDismiss.addEventListener('click', () => {
+        sessionStorage.setItem('tp-notify-dismissed', '1');
+        const banner = document.getElementById('notify-banner');
+        if (banner) banner.style.display = 'none';
+      });
+    }
 
     els.btnResetFilters.addEventListener('click', () => {
       state.category = 'all';

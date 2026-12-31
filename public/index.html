@@ -85,10 +85,10 @@
   </head>
   <body>
     <main>
-      <!-- Fixed Navbar -->
+      <!-- Fixed Navbar (Ultra-clean: Brand on left, Alerts & App on right) -->
       <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
         <div class="container tp-nav-inner">
-          <div class="navbar-header tp-nav-header">
+          <div class="tp-nav-bar">
             <a class="navbar-brand font-alt" href="/"><span class="brand-mark"></span>Tech Pulse</a>
             <div class="tp-nav-actions">
               <button type="button" class="nav-action-btn" id="btn-alerts" title="30-Min Push Alerts">
@@ -97,25 +97,7 @@
               <button type="button" class="nav-action-btn" id="btn-install" style="display:none;" title="Install as App">
                 <i class="fa fa-download"></i> <span class="action-label">App</span>
               </button>
-              <button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#pulse-nav" aria-label="Toggle navigation">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
             </div>
-          </div>
-          <div class="collapse navbar-collapse" id="pulse-nav">
-            <ul class="nav navbar-nav navbar-right">
-              <li><a href="#feed" data-cat-nav="all" class="active-nav">Home</a></li>
-              <li><a href="#feed" data-cat-nav="ai">AI</a></li>
-              <li><a href="#feed" data-cat-nav="research">Research</a></li>
-              <li><a href="#feed" data-cat-nav="chips">Chips</a></li>
-              <li><a href="#feed" data-cat-nav="cyber">Cyber</a></li>
-              <li><a href="#feed" data-cat-nav="quantum">Quantum</a></li>
-              <li><a href="#feed" data-cat-nav="layoffs">Layoffs</a></li>
-              <li><a href="#feed" data-cat-nav="economy">Economy</a></li>
-            </ul>
           </div>
         </div>
       </nav>
@@ -163,6 +145,22 @@
         </div>
       </section>
 
+      <!-- Friendly One-Tap Phone/PC Notification Permission Bar -->
+      <div class="tp-notify-banner" id="notify-banner" style="display:none;">
+        <div class="container">
+          <div class="tp-notify-banner-inner">
+            <div>
+              <i class="fa fa-bell"></i>
+              <strong>Get instant Tech Pulse alerts on your phone</strong> — even when the app is closed (like WhatsApp).
+            </div>
+            <div class="tp-notify-actions">
+              <button type="button" class="btn-allow-notify" id="btn-banner-allow">Allow Notifications</button>
+              <button type="button" class="btn-dismiss-notify" id="btn-banner-dismiss">Not Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Search, Topic & Company Filter Bar -->
       <section class="filter-toolbar" id="feed">
         <div class="container">
@@ -183,6 +181,9 @@
                 <button class="filter-chip" data-cat-chip="cyber">Cyber Attacks</button>
                 <button class="filter-chip" data-cat-chip="quantum">Quantum</button>
                 <button class="filter-chip" data-cat-chip="layoffs">Layoffs</button>
+                <button class="filter-chip" data-cat-chip="startups">Startups</button>
+                <button class="filter-chip" data-cat-chip="india">India News</button>
+                <button class="filter-chip" data-cat-chip="world">World News</button>
                 <button class="filter-chip" data-cat-chip="technology">Tech</button>
                 <button class="filter-chip" data-cat-chip="economy">Economy</button>
               </div>
@@ -195,6 +196,8 @@
                 <button class="filter-chip" data-company="Google">Google</button>
                 <button class="filter-chip" data-company="Microsoft">Microsoft</button>
                 <button class="filter-chip" data-company="NVIDIA">NVIDIA</button>
+                <button class="filter-chip" data-company="Tesla">Tesla</button>
+                <button class="filter-chip" data-company="SpaceX">SpaceX</button>
                 <button class="filter-chip" data-company="Meta">Meta</button>
                 <button class="filter-chip" data-company="IBM">IBM</button>
                 <button class="filter-chip" data-company="Amazon">Amazon</button>
@@ -213,8 +216,13 @@
           <!-- Top 15 Overall Briefing (visible on Home view) -->
           <div class="top15-wrap" id="top15-section" style="display:none;">
             <div class="section-heading-bar">
-              <h2><i class="fa fa-star" style="font-size:18px; margin-right:6px;"></i> Top 15 Today — Quick Briefing</h2>
-              <span class="section-sub">Balanced across AI, Cyber Attacks, Quantum, Chips, Layoffs, Research, Tech &amp; Economy</span>
+              <div>
+                <h2><i class="fa fa-star" style="font-size:18px; margin-right:6px;"></i> Top 15 Today — Quick Briefing</h2>
+                <span class="section-sub">Auto-rotates every 30 min across AI, World, India, Startups, Cyber, Quantum, Chips, Layoffs &amp; Economy</span>
+              </div>
+              <button type="button" class="btn-rotate-top15" id="btn-rotate-top15">
+                <i class="fa fa-random"></i> Shuffle Top 15
+              </button>
             </div>
             <div class="row multi-columns-row post-columns" id="top15-grid"></div>
           </div>
@@ -350,6 +358,9 @@
               <label class="pref-check"><input type="checkbox" value="cyber" checked> Cyber Attacks</label>
               <label class="pref-check"><input type="checkbox" value="quantum" checked> Quantum</label>
               <label class="pref-check"><input type="checkbox" value="layoffs" checked> Layoffs</label>
+              <label class="pref-check"><input type="checkbox" value="startups" checked> Startups</label>
+              <label class="pref-check"><input type="checkbox" value="india" checked> India News</label>
+              <label class="pref-check"><input type="checkbox" value="world" checked> World News</label>
               <label class="pref-check"><input type="checkbox" value="technology" checked> Tech</label>
               <label class="pref-check"><input type="checkbox" value="economy" checked> Economy</label>
             </div>
@@ -362,6 +373,8 @@
               <label class="pref-check"><input type="checkbox" value="Google"> Google</label>
               <label class="pref-check"><input type="checkbox" value="Microsoft"> Microsoft</label>
               <label class="pref-check"><input type="checkbox" value="NVIDIA"> NVIDIA</label>
+              <label class="pref-check"><input type="checkbox" value="Tesla"> Tesla</label>
+              <label class="pref-check"><input type="checkbox" value="SpaceX"> SpaceX</label>
             </div>
 
             <hr>

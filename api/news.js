@@ -10,7 +10,8 @@ module.exports = async function handler(req, res) {
     const filtered = filterArticles(data.articles, { category, company, q });
     res.status(200).json({
       articles: filtered,
-      top15: data.top15 || selectTop15(data.articles),
+      top15: selectTop15(data.articles, { forceShuffle: req.query?.shuffle === '1' }),
+      top15Slot: Math.floor(Date.now() / (30 * 60 * 1000)),
       total: data.articles.length,
       filteredTotal: filtered.length,
       lastUpdated: data.lastUpdated,

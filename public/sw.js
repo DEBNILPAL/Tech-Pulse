@@ -5,7 +5,7 @@
  * - Opens the exact newspaper / article URL when a notification is clicked
  */
 
-const CACHE_NAME = 'tech-pulse-v2';
+const CACHE_NAME = 'tech-pulse-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -80,16 +80,21 @@ self.addEventListener('push', (event) => {
       tag: data.tag || 'tech-pulse-digest',
       renotify: true,
       timestamp: Date.now(),
-      vibrate: [160, 80, 160],
+      vibrate: [200, 100, 200],
       data: { url: data.url || '/' },
-      actions: [{ action: 'open', title: 'Read Now' }],
+      actions: [
+        { action: 'open', title: 'Read Story' },
+        { action: 'app', title: 'Open App' },
+      ],
     })
   );
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || '/';
+  const targetUrl = event.action === 'app'
+    ? '/'
+    : ((event.notification.data && event.notification.data.url) || '/');
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
@@ -104,5 +109,34 @@ self.addEventListener('notificationclick', (event) => {
       }
       return clients.openWindow(targetUrl);
     })
+  );
+});
+
+// Keep background push notifications alive if the browser rotates the push token
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil(
+    fetch('/api/push/vapid-key')
+      .then((r) => r.json())
+      .then((keyData) => {
+        if (!keyData.publicKey) return null;
+        const padding = '='.repeat((4 - (keyData.publicKey.length % 4)) % 4);
+        const base64 = (keyData.publicKey + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const raw = atob(base64);
+        const key = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) key[i] = raw.charCodeAt(i);
+        return self.registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: key,
+        });
+      })
+      .then((sub) => {
+        if (!sub) return null;
+        return fetch('/api/push/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscription: sub }),
+        });
+      })
+      .catch(() => {})
   );
 });
